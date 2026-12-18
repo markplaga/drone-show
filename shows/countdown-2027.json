@@ -1,0 +1,356 @@
+{
+  "format": "drone-show/1",
+  "title": "Countdown 2027",
+  "author": "Drone Show Simulator",
+  "description": "A New Year's Eve countdown: three, two, one, a burst of light, the new year in big numbers, a greeting and a firework finale.",
+  "drones": 500,
+  "seed": 2027,
+  "environment": "alpine",
+  "music": {
+    "bpm": 120,
+    "offset": 0,
+    "cues": [
+      {
+        "t": 40,
+        "label": "Three"
+      },
+      {
+        "t": 50,
+        "label": "Two"
+      },
+      {
+        "t": 60,
+        "label": "One"
+      },
+      {
+        "t": 73,
+        "label": "Midnight"
+      },
+      {
+        "t": 101,
+        "label": "2027"
+      },
+      {
+        "t": 123,
+        "label": "Happy New Year"
+      },
+      {
+        "t": 146,
+        "label": "Finale"
+      },
+      {
+        "t": 205,
+        "label": "End"
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "name": "Rise",
+      "transition": 12,
+      "hold": 3,
+      "formation": {
+        "shape": "grid",
+        "plane": "xz",
+        "size": [
+          54,
+          54
+        ],
+        "center": [
+          0,
+          28,
+          0
+        ]
+      },
+      "color": {
+        "mode": "gradient",
+        "stops": [
+          "#2a3cff",
+          "#9bb4ff"
+        ],
+        "axis": "radial"
+      },
+      "effect": {
+        "type": "twinkle",
+        "amount": 0.4
+      }
+    },
+    {
+      "name": "Three",
+      "transition": 22,
+      "hold": 3,
+      "layers": [
+        {
+          "name": "three",
+          "shape": "text",
+          "text": "3",
+          "height": 44,
+          "density": 3,
+          "center": [
+            0,
+            72,
+            0
+          ],
+          "color": "#ffffff",
+          "effect": {
+            "type": "pulse",
+            "speed": 1,
+            "amount": 0.3
+          }
+        }
+      ]
+    },
+    {
+      "name": "Two",
+      "transition": 7,
+      "hold": 3,
+      "layers": [
+        {
+          "name": "two",
+          "shape": "text",
+          "text": "2",
+          "height": 44,
+          "density": 3,
+          "center": [
+            0,
+            72,
+            0
+          ],
+          "color": "#ffffff",
+          "effect": {
+            "type": "pulse",
+            "speed": 1,
+            "amount": 0.3
+          }
+        }
+      ]
+    },
+    {
+      "name": "One",
+      "transition": 7,
+      "hold": 3,
+      "layers": [
+        {
+          "name": "one",
+          "shape": "text",
+          "text": "1",
+          "height": 44,
+          "density": 3,
+          "center": [
+            0,
+            72,
+            0
+          ],
+          "color": "#ffffff",
+          "effect": {
+            "type": "pulse",
+            "speed": 1,
+            "amount": 0.3
+          }
+        }
+      ]
+    },
+    {
+      "name": "Spark",
+      "transition": 9,
+      "hold": 1,
+      "formation": {
+        "shape": "sphere",
+        "radius": 15,
+        "center": [
+          0,
+          74,
+          0
+        ]
+      },
+      "color": "#fff4c2",
+      "effect": {
+        "type": "strobe",
+        "speed": 6,
+        "amount": 0.6
+      }
+    },
+    {
+      "name": "Burst",
+      "transition": 10,
+      "hold": 4,
+      "stagger": {
+        "by": "radial",
+        "amount": 1.5
+      },
+      "formation": {
+        "shape": "sphere",
+        "radius": 42,
+        "center": [
+          0,
+          74,
+          0
+        ]
+      },
+      "color": {
+        "mode": "rainbow",
+        "axis": "angle",
+        "cycles": 2,
+        "speed": 0.3
+      },
+      "effect": {
+        "type": "sparkle",
+        "amount": 0.6
+      }
+    },
+    {
+      "name": "2027",
+      "transition": 14,
+      "hold": 8,
+      "layers": [
+        {
+          "name": "year",
+          "shape": "text",
+          "text": "2027",
+          "height": 24,
+          "density": 2,
+          "center": [
+            0,
+            72,
+            0
+          ],
+          "color": {
+            "mode": "gradient",
+            "stops": [
+              "#ffd76a",
+              "#ff9a1f"
+            ],
+            "axis": "y"
+          },
+          "effect": {
+            "type": "chase",
+            "axis": "x",
+            "speed": 0.5,
+            "amount": 0.4
+          }
+        }
+      ]
+    },
+    {
+      "name": "Happy New Year",
+      "transition": 14,
+      "hold": 9,
+      "layers": [
+        {
+          "name": "happy",
+          "shape": "text",
+          "text": "HAPPY",
+          "height": 17,
+          "density": 1,
+          "center": [
+            0,
+            92,
+            0
+          ],
+          "color": "#ff4fa3"
+        },
+        {
+          "name": "new year",
+          "shape": "text",
+          "text": "NEW YEAR",
+          "height": 17,
+          "density": 1,
+          "center": [
+            0,
+            64,
+            0
+          ],
+          "color": "#4fd8ff"
+        }
+      ]
+    },
+    {
+      "name": "Finale",
+      "transition": 14,
+      "hold": 10,
+      "layers": [
+        {
+          "name": "left",
+          "shape": "sphere",
+          "radius": 17,
+          "count": 150,
+          "center": [
+            -44,
+            70,
+            0
+          ],
+          "color": "#ff3b3b",
+          "effect": {
+            "type": "sparkle",
+            "amount": 0.7
+          }
+        },
+        {
+          "name": "right",
+          "shape": "sphere",
+          "radius": 17,
+          "count": 150,
+          "center": [
+            44,
+            70,
+            0
+          ],
+          "color": "#3bff7a",
+          "effect": {
+            "type": "sparkle",
+            "amount": 0.7
+          }
+        },
+        {
+          "name": "top",
+          "shape": "sphere",
+          "radius": 19,
+          "count": 200,
+          "center": [
+            0,
+            104,
+            0
+          ],
+          "color": "#ffd23b",
+          "effect": {
+            "type": "sparkle",
+            "amount": 0.7
+          }
+        }
+      ]
+    },
+    {
+      "name": "Glitter fall",
+      "transition": 34,
+      "hold": 3,
+      "formation": {
+        "shape": "grid",
+        "plane": "xz",
+        "size": [
+          54,
+          54
+        ],
+        "center": [
+          0,
+          20,
+          0
+        ]
+      },
+      "color": "#fff1c8",
+      "effect": {
+        "type": "twinkle",
+        "amount": 0.6,
+        "speed": 2
+      }
+    },
+    {
+      "name": "Landing",
+      "transition": 10,
+      "hold": 2,
+      "formation": {
+        "shape": "pad"
+      },
+      "color": "#fff1c8"
+    }
+  ]
+}

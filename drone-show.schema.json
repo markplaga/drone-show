@@ -1,0 +1,600 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "drone-show.schema.json",
+  "title": "Drone show (drone-show/1)",
+  "description": "A drone light show for the Drone Show Simulator. Units are metres, seconds and degrees; y is up; the audience is on the +z side. See PROTOCOL.md. The app also runs a flight safety check (speed 8 m/s, climb 5 m/s, spacing 1.5 m, ceiling 150 m, radius 200 m) that a schema cannot express.",
+  "type": "object",
+  "required": [
+    "format",
+    "title",
+    "drones",
+    "scenes"
+  ],
+  "properties": {
+    "format": {
+      "const": "drone-show/1"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "author": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "drones": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "environment": {
+      "enum": [
+        "harbor",
+        "lake",
+        "desert",
+        "stadium",
+        "alpine"
+      ]
+    },
+    "music": {
+      "type": "object",
+      "properties": {
+        "bpm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "offset": {
+          "type": "number"
+        },
+        "cues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "t"
+            ],
+            "properties": {
+              "t": {
+                "type": "number",
+                "minimum": 0
+              },
+              "label": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "parking": {
+      "type": "object",
+      "properties": {
+        "center": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/scene"
+      },
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "hex": {
+      "type": "string",
+      "pattern": "^#?([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$"
+    },
+    "color": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/hex"
+        },
+        {
+          "type": "object",
+          "required": [
+            "mode"
+          ],
+          "properties": {
+            "mode": {
+              "enum": [
+                "solid",
+                "gradient",
+                "rainbow",
+                "palette"
+              ]
+            },
+            "value": {
+              "$ref": "#/$defs/hex"
+            },
+            "stops": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/hex"
+              },
+              "minItems": 2
+            },
+            "colors": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/hex"
+              },
+              "minItems": 1
+            },
+            "by": {
+              "enum": [
+                "index",
+                "random",
+                "x",
+                "y",
+                "z",
+                "radial",
+                "angle"
+              ]
+            },
+            "axis": {
+              "enum": [
+                "x",
+                "y",
+                "z",
+                "radial",
+                "index",
+                "angle"
+              ]
+            },
+            "cycles": {
+              "type": "number"
+            },
+            "speed": {
+              "type": "number"
+            },
+            "saturation": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      ]
+    },
+    "effect": {
+      "oneOf": [
+        {
+          "enum": [
+            "none",
+            "twinkle",
+            "pulse",
+            "chase",
+            "strobe",
+            "sparkle"
+          ]
+        },
+        {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "none",
+                "twinkle",
+                "pulse",
+                "chase",
+                "strobe",
+                "sparkle"
+              ]
+            },
+            "speed": {
+              "type": "number"
+            },
+            "amount": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "axis": {
+              "enum": [
+                "x",
+                "y",
+                "z",
+                "radial",
+                "index",
+                "angle"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "spin": {
+          "type": "number",
+          "description": "degrees per second"
+        },
+        "axis": {
+          "enum": [
+            "x",
+            "y",
+            "z"
+          ]
+        },
+        "wave": {
+          "type": "object",
+          "properties": {
+            "amplitude": {
+              "type": "number"
+            },
+            "wavelength": {
+              "type": "number"
+            },
+            "speed": {
+              "type": "number",
+              "description": "waves per second"
+            }
+          }
+        },
+        "breathe": {
+          "type": "object",
+          "properties": {
+            "amount": {
+              "type": "number"
+            },
+            "speed": {
+              "type": "number",
+              "description": "breaths per second"
+            }
+          }
+        }
+      }
+    },
+    "layer": {
+      "type": "object",
+      "required": [
+        "shape"
+      ],
+      "properties": {
+        "shape": {
+          "enum": [
+            "pad",
+            "grid",
+            "line",
+            "circle",
+            "polygon",
+            "star",
+            "disk",
+            "sphere",
+            "torus",
+            "helix",
+            "cylinder",
+            "cone",
+            "cube",
+            "spiral",
+            "wave",
+            "curve",
+            "text",
+            "path",
+            "points"
+          ]
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "center": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "rotate": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "scale": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ]
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "effect": {
+          "$ref": "#/$defs/effect"
+        },
+        "motion": {
+          "$ref": "#/$defs/motion"
+        },
+        "brightness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "plane": {
+          "enum": [
+            "xy",
+            "xz",
+            "yz"
+          ]
+        },
+        "size": {
+          "oneOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          ],
+          "description": "number for cube and curve; [w, h] for grid and wave"
+        },
+        "cols": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "from": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "to": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0
+        },
+        "arc": {
+          "type": "number",
+          "minimum": 0
+        },
+        "sides": {
+          "type": "integer",
+          "minimum": 3
+        },
+        "innerRadius": {
+          "type": "number",
+          "minimum": 0
+        },
+        "tube": {
+          "type": "number",
+          "minimum": 0
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0
+        },
+        "turns": {
+          "type": "number",
+          "minimum": 0
+        },
+        "strands": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "amplitude": {
+          "type": "number",
+          "minimum": 0
+        },
+        "wavelength": {
+          "type": "number",
+          "minimum": 0
+        },
+        "curve": {
+          "enum": [
+            "heart",
+            "rose",
+            "butterfly",
+            "lissajous",
+            "infinity",
+            "trefoil",
+            "spiral",
+            "flower"
+          ]
+        },
+        "k": {
+          "type": "number"
+        },
+        "a": {
+          "type": "number"
+        },
+        "b": {
+          "type": "number"
+        },
+        "phase": {
+          "type": "number"
+        },
+        "petals": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "letterSpacing": {
+          "type": "number"
+        },
+        "density": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "points": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 3,
+              "description": "star points"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 3
+              },
+              "minItems": 1,
+              "description": "path or points shape"
+            }
+          ]
+        },
+        "closed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "scene": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "transition": {
+          "type": "number",
+          "minimum": 0
+        },
+        "hold": {
+          "type": "number",
+          "minimum": 0
+        },
+        "easing": {
+          "enum": [
+            "linear",
+            "easeInOutSine",
+            "easeInOutQuad",
+            "easeInOutCubic",
+            "easeInOutQuint",
+            "easeOutCubic",
+            "easeInCubic"
+          ]
+        },
+        "assign": {
+          "enum": [
+            "auto",
+            "keep"
+          ]
+        },
+        "stagger": {
+          "type": "object",
+          "required": [
+            "by",
+            "amount"
+          ],
+          "properties": {
+            "by": {
+              "enum": [
+                "x",
+                "y",
+                "z",
+                "radial",
+                "index",
+                "random"
+              ]
+            },
+            "amount": {
+              "type": "number",
+              "minimum": 0
+            },
+            "reverse": {
+              "type": "boolean"
+            }
+          }
+        },
+        "formation": {
+          "$ref": "#/$defs/layer"
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/layer"
+          },
+          "minItems": 1
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "effect": {
+          "$ref": "#/$defs/effect"
+        },
+        "motion": {
+          "$ref": "#/$defs/motion"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "formation"
+          ],
+          "not": {
+            "required": [
+              "layers"
+            ]
+          }
+        },
+        {
+          "required": [
+            "layers"
+          ],
+          "not": {
+            "required": [
+              "formation"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

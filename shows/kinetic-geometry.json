@@ -1,0 +1,312 @@
+{
+  "format": "drone-show/1",
+  "title": "Kinetic Geometry",
+  "author": "Drone Show Simulator",
+  "description": "Pure shapes in motion: a turning cube, a ring, a rippling sheet of colour, looping curves, nested hexagons and a rainbow sphere.",
+  "drones": 360,
+  "seed": 404,
+  "environment": "stadium",
+  "scenes": [
+    {
+      "name": "Rise",
+      "transition": 12,
+      "hold": 2,
+      "formation": {
+        "shape": "grid",
+        "plane": "xz",
+        "size": [
+          44,
+          44
+        ],
+        "center": [
+          0,
+          30,
+          0
+        ]
+      },
+      "color": "#d8f3ff"
+    },
+    {
+      "name": "Wireframe cube",
+      "transition": 26,
+      "hold": 10,
+      "layers": [
+        {
+          "name": "cube",
+          "shape": "cube",
+          "size": 48,
+          "count": 190,
+          "center": [
+            0,
+            68,
+            0
+          ],
+          "rotate": [
+            18,
+            0,
+            12
+          ],
+          "color": {
+            "mode": "gradient",
+            "stops": [
+              "#00e5ff",
+              "#7a5cff"
+            ],
+            "axis": "y"
+          },
+          "motion": {
+            "spin": 8
+          },
+          "effect": {
+            "type": "chase",
+            "axis": "index",
+            "speed": 0.4,
+            "amount": 0.4
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ring",
+      "transition": 20,
+      "hold": 9,
+      "formation": {
+        "shape": "torus",
+        "radius": 30,
+        "tube": 9,
+        "center": [
+          0,
+          72,
+          0
+        ],
+        "rotate": [
+          72,
+          0,
+          0
+        ]
+      },
+      "color": {
+        "mode": "gradient",
+        "stops": [
+          "#ff2fa0",
+          "#ffb340"
+        ],
+        "axis": "angle"
+      },
+      "motion": {
+        "spin": 7,
+        "axis": "z"
+      },
+      "effect": {
+        "type": "chase",
+        "axis": "angle",
+        "speed": 0.5,
+        "amount": 0.5
+      }
+    },
+    {
+      "name": "Colour wave",
+      "transition": 16,
+      "hold": 12,
+      "formation": {
+        "shape": "wave",
+        "size": [
+          90,
+          90
+        ],
+        "amplitude": 5,
+        "wavelength": 30,
+        "center": [
+          0,
+          52,
+          0
+        ],
+        "rotate": [
+          24,
+          0,
+          0
+        ]
+      },
+      "color": {
+        "mode": "rainbow",
+        "axis": "radial",
+        "cycles": 1,
+        "speed": 0.15
+      },
+      "motion": {
+        "wave": {
+          "amplitude": 3,
+          "wavelength": 30,
+          "speed": 0.2
+        }
+      }
+    },
+    {
+      "name": "Lissajous loops",
+      "transition": 18,
+      "hold": 8,
+      "layers": [
+        {
+          "name": "loops",
+          "shape": "curve",
+          "curve": "lissajous",
+          "a": 3,
+          "b": 2,
+          "phase": 90,
+          "size": 92,
+          "count": 200,
+          "center": [
+            0,
+            72,
+            0
+          ],
+          "color": {
+            "mode": "gradient",
+            "stops": [
+              "#39ff88",
+              "#00b3ff",
+              "#c55cff"
+            ],
+            "axis": "x"
+          },
+          "effect": {
+            "type": "chase",
+            "axis": "index",
+            "speed": 0.6,
+            "amount": 0.6
+          }
+        }
+      ]
+    },
+    {
+      "name": "Trefoil knot",
+      "transition": 12,
+      "hold": 9,
+      "layers": [
+        {
+          "name": "knot",
+          "shape": "curve",
+          "curve": "trefoil",
+          "size": 72,
+          "count": 150,
+          "center": [
+            0,
+            72,
+            0
+          ],
+          "color": {
+            "mode": "rainbow",
+            "axis": "index",
+            "cycles": 2,
+            "speed": 0.2
+          },
+          "motion": {
+            "spin": 10,
+            "axis": "y"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Nested hexagons",
+      "transition": 14,
+      "hold": 10,
+      "layers": [
+        {
+          "name": "outer",
+          "shape": "polygon",
+          "sides": 6,
+          "radius": 40,
+          "count": 120,
+          "center": [
+            0,
+            72,
+            0
+          ],
+          "color": "#ffcf33",
+          "motion": {
+            "spin": 6.5,
+            "axis": "z"
+          }
+        },
+        {
+          "name": "inner",
+          "shape": "polygon",
+          "sides": 6,
+          "radius": 20,
+          "count": 60,
+          "center": [
+            0,
+            72,
+            0
+          ],
+          "rotate": [
+            0,
+            0,
+            30
+          ],
+          "color": "#ff4f3a",
+          "motion": {
+            "spin": -12,
+            "axis": "z"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rainbow sphere",
+      "transition": 14,
+      "hold": 10,
+      "formation": {
+        "shape": "sphere",
+        "radius": 30,
+        "center": [
+          0,
+          72,
+          0
+        ]
+      },
+      "color": {
+        "mode": "rainbow",
+        "axis": "y",
+        "cycles": 1,
+        "speed": 0.25
+      },
+      "motion": {
+        "spin": 12
+      },
+      "effect": {
+        "type": "sparkle",
+        "amount": 0.4
+      }
+    },
+    {
+      "name": "Settle",
+      "transition": 28,
+      "hold": 3,
+      "formation": {
+        "shape": "grid",
+        "plane": "xz",
+        "size": [
+          44,
+          44
+        ],
+        "center": [
+          0,
+          18,
+          0
+        ]
+      },
+      "color": "#d8f3ff"
+    },
+    {
+      "name": "Landing",
+      "transition": 10,
+      "hold": 2,
+      "formation": {
+        "shape": "pad"
+      },
+      "color": "#d8f3ff"
+    }
+  ]
+}

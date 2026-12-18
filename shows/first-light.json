@@ -1,0 +1,281 @@
+{
+  "format": "drone-show/1",
+  "title": "First Light",
+  "author": "Drone Show Simulator",
+  "description": "A classic opener: lift-off, a light curtain, a sun, a spinning globe, a double helix, a star, a heart and a hello.",
+  "drones": 300,
+  "seed": 101,
+  "environment": "harbor",
+  "scenes": [
+    {
+      "name": "Lift-off",
+      "transition": 9,
+      "hold": 2,
+      "formation": {
+        "shape": "grid",
+        "plane": "xz",
+        "size": [
+          42,
+          42
+        ],
+        "center": [
+          0,
+          20,
+          0
+        ]
+      },
+      "color": "#fff1d6"
+    },
+    {
+      "name": "Light curtain",
+      "transition": 22,
+      "hold": 5,
+      "formation": {
+        "shape": "grid",
+        "size": [
+          96,
+          48
+        ],
+        "center": [
+          0,
+          64,
+          0
+        ]
+      },
+      "color": {
+        "mode": "gradient",
+        "stops": [
+          "#1446ff",
+          "#38b6ff",
+          "#c9f4ff"
+        ],
+        "axis": "y"
+      },
+      "effect": {
+        "type": "chase",
+        "axis": "y",
+        "speed": 0.8,
+        "amount": 0.5
+      }
+    },
+    {
+      "name": "Sunrise",
+      "transition": 12,
+      "hold": 6,
+      "layers": [
+        {
+          "shape": "circle",
+          "radius": 40,
+          "count": 116,
+          "center": [
+            0,
+            64,
+            0
+          ],
+          "color": "#ff6a10",
+          "motion": {
+            "spin": 7,
+            "axis": "z"
+          }
+        },
+        {
+          "shape": "disk",
+          "radius": 16,
+          "count": 100,
+          "center": [
+            0,
+            64,
+            0
+          ],
+          "color": {
+            "mode": "gradient",
+            "stops": [
+              "#fff3b0",
+              "#ffb000"
+            ],
+            "axis": "radial"
+          },
+          "effect": {
+            "type": "twinkle",
+            "amount": 0.3
+          }
+        }
+      ]
+    },
+    {
+      "name": "Spinning globe",
+      "transition": 12,
+      "hold": 9,
+      "formation": {
+        "shape": "sphere",
+        "radius": 19,
+        "center": [
+          0,
+          64,
+          0
+        ]
+      },
+      "color": {
+        "mode": "gradient",
+        "stops": [
+          "#0a3fb0",
+          "#22c3ff",
+          "#eafcff"
+        ],
+        "axis": "y"
+      },
+      "motion": {
+        "spin": 20
+      },
+      "effect": {
+        "type": "twinkle",
+        "amount": 0.25
+      }
+    },
+    {
+      "name": "Double helix",
+      "transition": 12,
+      "hold": 9,
+      "formation": {
+        "shape": "helix",
+        "radius": 18,
+        "height": 80,
+        "turns": 3,
+        "strands": 2,
+        "center": [
+          0,
+          64,
+          0
+        ]
+      },
+      "color": {
+        "mode": "palette",
+        "colors": [
+          "#ff3d8b",
+          "#35ffc0"
+        ],
+        "by": "index"
+      },
+      "motion": {
+        "spin": 24
+      }
+    },
+    {
+      "name": "Shooting star",
+      "transition": 12,
+      "hold": 6,
+      "layers": [
+        {
+          "shape": "star",
+          "points": 5,
+          "radius": 38,
+          "innerRadius": 16,
+          "count": 105,
+          "center": [
+            0,
+            64,
+            0
+          ],
+          "color": "#ffd54a",
+          "effect": {
+            "type": "sparkle",
+            "speed": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "Heart",
+      "transition": 10,
+      "hold": 6,
+      "layers": [
+        {
+          "shape": "curve",
+          "curve": "heart",
+          "size": 88,
+          "count": 120,
+          "center": [
+            0,
+            64,
+            0
+          ],
+          "color": "#ff2a55",
+          "effect": {
+            "type": "pulse",
+            "speed": 1.1,
+            "amount": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hello",
+      "transition": 10,
+      "hold": 7,
+      "layers": [
+        {
+          "shape": "text",
+          "text": "HELLO",
+          "height": 18,
+          "center": [
+            0,
+            66,
+            0
+          ],
+          "color": "#ffffff"
+        },
+        {
+          "shape": "line",
+          "from": [
+            -36,
+            -16,
+            0
+          ],
+          "to": [
+            36,
+            -16,
+            0
+          ],
+          "count": 30,
+          "center": [
+            0,
+            66,
+            0
+          ],
+          "color": "#ffb000",
+          "effect": {
+            "type": "chase",
+            "speed": 1.2
+          }
+        }
+      ]
+    },
+    {
+      "name": "Settle",
+      "transition": 18,
+      "hold": 2,
+      "formation": {
+        "shape": "grid",
+        "plane": "xz",
+        "size": [
+          42,
+          42
+        ],
+        "center": [
+          0,
+          18,
+          0
+        ]
+      },
+      "color": "#fff1d6"
+    },
+    {
+      "name": "Landing",
+      "transition": 10,
+      "hold": 2,
+      "formation": {
+        "shape": "pad"
+      }
+    }
+  ]
+}

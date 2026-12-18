@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drone Show Simulator</title>
+<meta name="claude:search" content="A 3D drone light show simulator. Pick a show, a place (harbor city, mountain lake, desert, stadium, snowy valley) and a camera, then watch hundreds of glowing drones fly formations at night with water reflections and bloom. Includes a JSON show format and a guide so any AI can write new shows, with a safety check for speed and spacing.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05070d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
+<style>
+:root{color-scheme:dark;--glass:rgba(10,13,22,.62);--line:rgba(255,255,255,.14);--ink:#f3f5fa;--dim:#aab3c5;--accent:#9fd7ff;--warn:#ffcf6e;--bad:#ff7b7b;--ok:#7dffb0;
+  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#05070d;color:var(--ink);font:16px/1.45 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+canvas#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.07);padding:0 14px;cursor:pointer}
+button:hover,select:hover{background:rgba(255,255,255,.13)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+select{appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);background-position:calc(100% - 17px) 54%,calc(100% - 12px) 54%;background-size:5px 5px;background-repeat:no-repeat}
+select option,select optgroup{background:#121622;color:var(--ink)}
+.icon{width:44px;padding:0;display:inline-grid;place-items:center}
+.icon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico{display:none;width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#top{position:fixed;top:0;left:0;right:0;display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:calc(12px + var(--sat)) calc(14px + var(--sar)) 12px calc(14px + var(--sal));background:linear-gradient(rgba(3,5,10,.55),transparent);transition:opacity .5s}
+#top h1{font:600 clamp(22px,3.4vw,36px)/1.05 "Barlow Semi Condensed",Barlow,sans-serif;margin:0;letter-spacing:.2px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+#top p{margin:4px 0 0;color:var(--dim);font-size:15px;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.tools button{background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#safety{display:inline-flex;align-items:center;gap:8px;padding:0 12px}
+#safety i{width:9px;height:9px;border-radius:50%;background:var(--dim);display:inline-block}
+#safety.ok i{background:var(--ok)}#safety.warn i{background:var(--warn)}#safety.bad i{background:var(--bad)}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:10px calc(14px + var(--sar)) calc(12px + var(--sab)) calc(14px + var(--sal));background:linear-gradient(transparent,rgba(3,5,10,.7) 40%);transition:opacity .5s}
+.scrub{position:relative;height:30px;margin:0 4px 6px}
+#seek{position:absolute;inset:0;width:100%;margin:0;appearance:none;background:transparent;height:30px;cursor:pointer}
+#seek::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--accent) var(--p,0%),rgba(255,255,255,.22) var(--p,0%))}
+#seek::-moz-range-track{height:4px;border-radius:2px;background:rgba(255,255,255,.22)}
+#seek::-moz-range-progress{height:4px;background:var(--accent)}
+#seek::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;margin-top:-7px;box-shadow:0 0 0 4px rgba(159,215,255,.25)}
+#seek::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:0}
+#ticks{position:absolute;left:9px;right:9px;top:21px;height:8px;pointer-events:none}
+#ticks span{position:absolute;width:1px;height:6px;background:rgba(255,255,255,.35)}
+#ticks b{position:absolute;top:-1px;width:7px;height:7px;margin-left:-3px;background:var(--warn);transform:rotate(45deg);opacity:.85}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row select,.row button{background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#play{width:52px;padding:0;display:grid;place-items:center}
+#play svg{width:22px;height:22px;fill:currentColor}
+#time{font-variant-numeric:tabular-nums;color:var(--dim);min-width:96px;font-size:15px}
+.grow{flex:1}
+#app.idle #top,#app.idle #bar{opacity:0;pointer-events:none}
+#app.idle{cursor:none}
+#toast{position:fixed;left:50%;top:calc(90px + var(--sat));transform:translateX(-50%);background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--line);padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .4s;pointer-events:none;max-width:min(90vw,520px);text-align:center}
+#toast.on{opacity:1}
+#loading{position:fixed;inset:0;display:grid;place-items:center;background:#05070d;transition:opacity .8s;z-index:5}
+#loading div{text-align:center;max-width:520px;padding:20px}
+#loading h2{font:600 34px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;margin:0 0 10px}
+#loading p{color:var(--dim);margin:0}
+#loading.gone{opacity:0;pointer-events:none}
+dialog{border:1px solid var(--line);border-radius:18px;background:rgba(12,15,25,.96);color:var(--ink);padding:0;width:min(760px,94vw);max-height:88vh;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(3px)}
+.dlg{display:flex;flex-direction:column;max-height:88vh}
+.dlg header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 10px 20px;border-bottom:1px solid var(--line)}
+.dlg header h2{margin:0;font:600 24px/1.1 "Barlow Semi Condensed",Barlow,sans-serif}
+.dlg .body{padding:16px 20px;overflow:auto}
+.dlg footer{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line)}
+.dlg .primary{background:var(--accent);color:#06121c;border-color:transparent;font-weight:600}
+.dlg .primary:disabled{opacity:.4;cursor:default}
+textarea{width:100%;min-height:240px;resize:vertical;background:#070a12;border:1px solid var(--line);border-radius:12px;padding:12px;font:14px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#dfe8ff}
+.msgs{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.msgs li{padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.05);border-left:3px solid var(--dim);font-size:15px}
+.msgs li.err{border-color:var(--bad)}.msgs li.warn{border-color:var(--warn)}.msgs li.note{border-color:var(--accent)}.msgs li.good{border-color:var(--ok)}
+.msgs li code{color:var(--accent)}
+.msgs li button{min-height:32px;margin-left:8px;padding:0 10px;font-size:14px}
+.hint{color:var(--dim);font-size:15px;margin:0 0 12px}
+.md h1,.md h2,.md h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.15;margin:1.3em 0 .4em}
+.md h1{font-size:30px;margin-top:0}.md h2{font-size:24px}.md h3{font-size:19px}
+.md p,.md li{color:#d7dceb;max-width:70ch}
+.md code{background:rgba(255,255,255,.08);padding:1px 5px;border-radius:5px;font:14px ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.md pre{position:relative;background:#070a12;border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto}
+.md pre code{background:none;padding:0;white-space:pre}
+.md pre button{position:absolute;top:8px;right:8px;min-height:34px;font-size:14px;padding:0 10px;background:rgba(20,26,40,.9)}
+.md table{border-collapse:collapse;font-size:14px;display:block;overflow-x:auto}
+.md th,.md td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.md th{color:var(--dim);font-weight:500}
+.opts{display:grid;gap:10px}
+.opts label{display:flex;gap:10px;align-items:center;min-height:44px}
+.opts input[type=radio],.opts input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+.opts input[type=range]{flex:1;accent-color:var(--accent)}
+@media (max-width:640px){
+  #top{flex-direction:column}
+  .tools{justify-content:flex-start}
+  .tools button span{display:none}
+  #safety span{display:inline;font-size:14px}
+  #loadBtn,#guideBtn{width:44px;padding:0;display:inline-grid;place-items:center}
+  .ico{display:block}
+  #time{min-width:0;font-size:14px}
+  .row select{max-width:44vw;padding-left:10px;font-size:15px}
+}
+@media (max-height:480px) and (orientation:landscape){#top h1{font-size:20px}#top p{display:none}}
+@media (prefers-reduced-motion:reduce){#top,#bar,#toast,#loading{transition:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="view" aria-label="3D view of the drone show"></canvas>
+  <header id="top">
+    <div class="title"><h1 id="showTitle">Drone Show Simulator</h1><p id="sceneName">Getting ready</p></div>
+    <nav class="tools" aria-label="Tools">
+      <button id="safety" title="Safety check of the current show"><i></i><span id="safetyText">Checking</span></button>
+      <button id="loadBtn" title="Load or paste a show" aria-label="Load show"><svg viewBox="0 0 24 24" class="ico"><path d="M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span>Load show</span></button>
+      <button id="guideBtn" title="Show format and AI prompt" aria-label="Guide"><svg viewBox="0 0 24 24" class="ico"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg><span>Guide</span></button>
+      <button id="musicBtn" class="icon" title="Play music with the show" aria-label="Music"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
+      <button id="settingsBtn" class="icon" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+      <button id="fsBtn" class="icon" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+    </nav>
+  </header>
+  <div id="toast" role="status"></div>
+  <footer id="bar">
+    <div class="scrub"><input id="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Show time"><div id="ticks"></div></div>
+    <div class="row">
+      <button id="play" aria-label="Play"><svg viewBox="0 0 24 24" id="playIcon"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+      <span id="time">0:00 / 0:00</span>
+      <span class="grow"></span>
+      <select id="showSel" aria-label="Show"></select>
+      <select id="envSel" aria-label="Place"></select>
+      <select id="camSel" aria-label="Camera">
+        <option value="cinematic">Cinematic</option>
+        <option value="crowd">Crowd view</option>
+        <option value="orbit">Slow orbit</option>
+        <option value="fly">Fly-through</option>
+        <option value="drone">Ride a drone</option>
+        <option value="overhead">Overhead</option>
+        <option value="free">Free look</option>
+      </select>
+      <button id="nextDrone" hidden>Next drone</button>
+      <select id="speedSel" aria-label="Speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+    </div>
+  </footer>
+  <div id="loading"><div><h2>Drone Show Simulator</h2><p id="loadMsg">Warming up the drones…</p></div></div>
+</div>
+
+<dialog id="loadDlg"><form method="dialog" class="dlg">
+  <header><h2>Load a show</h2><button value="close" aria-label="Close">Close</button></header>
+  <div class="body">
+    <p class="hint">Paste show JSON from any AI, or open a .json file. It is checked before it plays: errors must be fixed, safety notes are advice.</p>
+    <textarea id="showText" spellcheck="false" placeholder='{ "format": "drone-show/1", "title": "My show", "drones": 200, "scenes": [ … ] }'></textarea>
+    <ul class="msgs" id="loadMsgs"></ul>
+  </div>
+  <footer>
+    <button type="button" id="checkBtn">Check</button>
+    <button type="button" id="playNewBtn" class="primary" disabled>Play this show</button>
+    <label><button type="button" id="fileBtn">Open file…</button><input id="fileIn" type="file" accept=".json,application/json,text/plain" hidden></label>
+    <span class="grow"></span>
+    <button type="button" id="copyShowBtn">Copy current show</button>
+  </footer>
+</form></dialog>
+
+<dialog id="guideDlg"><form method="dialog" class="dlg">
+  <header><h2>Show format guide</h2><button value="close" aria-label="Close">Close</button></header>
+  <div class="body md" id="guideBody"><p>Loading the guide…</p></div>
+  <footer><button type="button" id="copyPromptBtn" class="primary">Copy the AI prompt</button><button type="button" id="copyGuideBtn">Copy the whole guide</button></footer>
+</form></dialog>
+
+<dialog id="reportDlg"><form method="dialog" class="dlg">
+  <header><h2>Safety check</h2><button value="close" aria-label="Close">Close</button></header>
+  <div class="body"><p class="hint" id="reportHint"></p><ul class="msgs" id="reportList"></ul></div>
+</form></dialog>
+
+<dialog id="settingsDlg"><form method="dialog" class="dlg">
+  <header><h2>Settings</h2><button value="close" aria-label="Close">Close</button></header>
+  <div class="body opts">
+    <strong>Picture quality</strong>
+    <label><input type="radio" name="q" value="low"> Low: smoothest on older phones</label>
+    <label><input type="radio" name="q" value="medium"> Medium: phones and tablets</label>
+    <label><input type="radio" name="q" value="high"> High: computers and TVs</label>
+    <label>Glow <input type="range" id="bloomIn" min="0" max="2" step="0.05" value="1"></label>
+    <label>Brightness <input type="range" id="expoIn" min="0.5" max="2" step="0.05" value="1"></label>
+    <label><input type="checkbox" id="bodiesIn" checked> Show drone bodies up close</label>
+    <strong>Music</strong>
+    <p class="hint" id="musicHint">No music loaded. Pick an audio file from your device and it plays in time with the show.</p>
+    <div class="row"><button type="button" id="musicPick">Choose music…</button><button type="button" id="musicClear">Remove music</button><input id="musicIn" type="file" accept="audio/*" hidden></div>
+    <label>Music starts at show second <input type="number" id="musicOffset" step="0.1" value="0" style="width:90px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:#070a12;padding:0 8px"></label>
+    <p class="hint">Keys: Space play or pause · arrows skip 5 s · C camera · N next drone · F full screen · 1 to 5 places.</p>
+  </div>
+</form></dialog>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

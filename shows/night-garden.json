@@ -1,0 +1,321 @@
+{
+  "format": "drone-show/1",
+  "title": "Night Garden",
+  "author": "Drone Show Simulator",
+  "description": "A garden grows in the sky: a seedling, a blooming flower, a butterfly, a meadow of fireflies and a glowing tree.",
+  "drones": 360,
+  "seed": 202,
+  "environment": "lake",
+  "scenes": [
+    {
+      "name": "Seeds rise",
+      "transition": 10,
+      "hold": 2,
+      "formation": {
+        "shape": "grid",
+        "plane": "xz",
+        "size": [
+          46,
+          46
+        ],
+        "center": [
+          0,
+          22,
+          0
+        ]
+      },
+      "color": "#7dff9a",
+      "effect": {
+        "type": "twinkle",
+        "amount": 0.4,
+        "speed": 0.6
+      }
+    },
+    {
+      "name": "Seedling",
+      "transition": 22,
+      "hold": 6,
+      "layers": [
+        {
+          "name": "stem",
+          "shape": "line",
+          "from": [
+            0,
+            -40,
+            0
+          ],
+          "to": [
+            0,
+            -7,
+            0
+          ],
+          "count": 16,
+          "center": [
+            0,
+            74,
+            0
+          ],
+          "color": "#2fd66b"
+        },
+        {
+          "name": "two leaves",
+          "shape": "curve",
+          "curve": "infinity",
+          "size": 50,
+          "count": 46,
+          "center": [
+            0,
+            74,
+            0
+          ],
+          "rotate": [
+            0,
+            0,
+            18
+          ],
+          "color": "#5dff7e",
+          "effect": {
+            "type": "twinkle",
+            "amount": 0.3
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bloom",
+      "transition": 14,
+      "hold": 8,
+      "layers": [
+        {
+          "name": "petals",
+          "shape": "curve",
+          "curve": "flower",
+          "petals": 6,
+          "size": 80,
+          "count": 140,
+          "center": [
+            0,
+            74,
+            0
+          ],
+          "color": {
+            "mode": "gradient",
+            "stops": [
+              "#ff5fa8",
+              "#ff9ad0",
+              "#ffe0f0"
+            ],
+            "axis": "radial"
+          },
+          "motion": {
+            "breathe": {
+              "amount": 0.06,
+              "speed": 0.25
+            }
+          }
+        },
+        {
+          "name": "heart of the flower",
+          "shape": "disk",
+          "radius": 10,
+          "count": 22,
+          "center": [
+            0,
+            74,
+            0
+          ],
+          "color": "#ffd23f",
+          "effect": {
+            "type": "twinkle",
+            "amount": 0.4
+          }
+        },
+        {
+          "name": "stem",
+          "shape": "line",
+          "from": [
+            0,
+            -48,
+            0
+          ],
+          "to": [
+            0,
+            -28,
+            0
+          ],
+          "count": 9,
+          "center": [
+            0,
+            74,
+            0
+          ],
+          "color": "#2fd66b"
+        }
+      ]
+    },
+    {
+      "name": "Butterfly",
+      "transition": 14,
+      "hold": 8,
+      "layers": [
+        {
+          "shape": "curve",
+          "curve": "butterfly",
+          "size": 96,
+          "count": 220,
+          "center": [
+            0,
+            70,
+            0
+          ],
+          "color": {
+            "mode": "gradient",
+            "stops": [
+              "#7b2bff",
+              "#2bb3ff",
+              "#ffb347"
+            ],
+            "axis": "radial"
+          },
+          "effect": {
+            "type": "chase",
+            "axis": "radial",
+            "speed": 0.7,
+            "amount": 0.45
+          },
+          "motion": {
+            "breathe": {
+              "amount": 0.04,
+              "speed": 0.25
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fireflies",
+      "transition": 24,
+      "hold": 12,
+      "formation": {
+        "shape": "disk",
+        "plane": "xz",
+        "radius": 50,
+        "center": [
+          0,
+          38,
+          0
+        ]
+      },
+      "color": {
+        "mode": "palette",
+        "colors": [
+          "#fff27a",
+          "#d6ff5c",
+          "#ffd04a"
+        ],
+        "by": "random"
+      },
+      "effect": {
+        "type": "twinkle",
+        "amount": 0.85,
+        "speed": 0.5
+      },
+      "motion": {
+        "wave": {
+          "amplitude": 4,
+          "wavelength": 45,
+          "speed": 0.15
+        }
+      }
+    },
+    {
+      "name": "Glowing tree",
+      "transition": 20,
+      "hold": 12,
+      "layers": [
+        {
+          "name": "crown",
+          "shape": "cone",
+          "radius": 30,
+          "height": 64,
+          "count": 330,
+          "center": [
+            0,
+            64,
+            0
+          ],
+          "color": {
+            "mode": "gradient",
+            "stops": [
+              "#0c6b2c",
+              "#2fd66b",
+              "#b8ffc8"
+            ],
+            "axis": "y"
+          },
+          "effect": {
+            "type": "twinkle",
+            "amount": 0.35,
+            "speed": 0.7
+          },
+          "motion": {
+            "spin": 12
+          }
+        },
+        {
+          "name": "star on top",
+          "shape": "star",
+          "points": 5,
+          "radius": 5.5,
+          "innerRadius": 2.5,
+          "count": 12,
+          "center": [
+            0,
+            101,
+            0
+          ],
+          "color": "#fff1a8",
+          "effect": {
+            "type": "pulse",
+            "amount": 0.4,
+            "speed": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "name": "Petals fall",
+      "transition": 28,
+      "hold": 3,
+      "formation": {
+        "shape": "grid",
+        "plane": "xz",
+        "size": [
+          46,
+          46
+        ],
+        "center": [
+          0,
+          18,
+          0
+        ]
+      },
+      "color": {
+        "mode": "palette",
+        "colors": [
+          "#ff9ad0",
+          "#7dff9a"
+        ],
+        "by": "random"
+      }
+    },
+    {
+      "name": "Landing",
+      "transition": 10,
+      "hold": 2,
+      "formation": {
+        "shape": "pad"
+      }
+    }
+  ]
+}
